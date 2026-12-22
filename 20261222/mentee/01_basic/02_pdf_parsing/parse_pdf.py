@@ -21,7 +21,7 @@ def pdf_pages(path):
             #    결과를 text에 담아 페이지 구분을 유지하세요.
             # [확인] pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고
             #    reading_order.json에서 정렬 전후의 차이를 살펴보세요.
-            raise NotImplementedError("20261222-B-02-01: TODO 완성 후 다시 실행")
+            text = page.get_text("text", sort=True)
             # END TODO 20261222-B-02-01
             # TODO 20261222-B-02-02 · 독자 기준 쪽 번호 만들기 [필수]
             # [입력] page의 내부 번호는 첫 쪽이 0입니다. 보고서의 page_number는 첫 쪽이
@@ -29,7 +29,7 @@ def pdf_pages(path):
             # [할 일] 현재 페이지의 내부 번호를 독자 기준 정수 number로 변환하세요. 페이지 객체 자체는
             #    바꾸지 마세요.
             # [확인] 공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.
-            raise NotImplementedError("20261222-B-02-02: TODO 완성 후 다시 실행")
+            number = page.number + 1
             # END TODO 20261222-B-02-02
             records.append({'document_id':digest,'source_file':Path(path).name,'source_sha256':digest,'page_number':number,'content_type':'page_text','parser':'PyMuPDF','parser_version':pymupdf.__version__,'text':text,'status':'review_required' if text.strip() else 'ocr_review_required'})
     if not records:raise ValueError('PDF 페이지 없음')
@@ -86,7 +86,7 @@ def run(ctx,out,previous):
     # [할 일] 공통 JSONL 저장 함수에 출력 경로와 records를 전달해 out 아래
     #    pdf_pages.jsonl을 만드세요. 한 줄에는 한 페이지의 사전이 들어가야 합니다.
     # [확인] 공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.
-    raise NotImplementedError("20261222-B-02-03: TODO 완성 후 다시 실행")
+    write_jsonl(out / 'pdf_pages.jsonl', records)
     # END TODO 20261222-B-02-03
     write_json(out/'text_blocks.json',blocks);write_json(out/'reading_order.json',order);write_json(out/'header_footer_candidates.json',repeat)
     write_csv(out/'extracted_tables.csv',tables[0] if tables else ['Biber version','Biblatex version'],tables[1:] if tables else [])
