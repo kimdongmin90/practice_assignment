@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>보고서 관리</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>보고서 관리</h1>
+      <p class="sub">Report Management · CRUD</p>
+    </header>
+
+    <!-- 유형 필터 + 제목 검색 + 등록 -->
+    <form id="search-form" class="toolbar" role="search">
+      <div class="field">
+        <label for="filter-category">보고서 유형</label>
+        <select id="filter-category" class="control"></select>
+      </div>
+      <div class="field grow">
+        <label for="filter-keyword">제목 검색</label>
+        <input id="filter-keyword" class="control" type="search" maxlength="100"
+               placeholder="보고서 제목 입력" autocomplete="off">
+      </div>
+      <button type="submit" id="btn-search" class="btn">검색</button>
+      <button type="button" id="btn-new" class="btn btn-primary">+ 등록</button>
+    </form>
+
+    <main class="layout">
+      <!-- 왼쪽: 목록 -->
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel-head">
+          <h2 id="list-title">보고서 목록</h2>
+          <span id="total-count" class="count"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="col-id">ID</th>
+                <th scope="col">제목</th>
+                <th scope="col" class="col-cat">유형</th>
+                <th scope="col" class="col-rev">Rev.</th>
+                <th scope="col" class="col-view">보기</th>
+              </tr>
+            </thead>
+            <tbody id="report-rows"></tbody>
+          </table>
+        </div>
+
+        <nav class="pager" aria-label="페이지 이동">
+          <button type="button" id="btn-prev" class="btn btn-small">이전</button>
+          <span id="page-info" aria-live="polite">1 / 1</span>
+          <button type="button" id="btn-next" class="btn btn-small">다음</button>
+        </nav>
+
+        <p class="hint">
+          목록은 서버 응답의 ID와 제목을 그대로 표시합니다.<br>
+          수정·삭제는 상세 화면에서 editable=true인 보고서에만 가능합니다.
+        </p>
+      </section>
+
+      <!-- 오른쪽: 상세 / 등록 / 수정 -->
+      <section class="panel" aria-labelledby="detail-title">
+        <div class="panel-head">
+          <h2 id="detail-title">상세 / 등록 / 수정</h2>
+          <span id="mode-badge" class="badge" hidden></span>
+        </div>
+
+        <p id="detail-empty" class="empty">
+          목록에서 보고서를 선택하거나 <strong>+ 등록</strong>을 눌러 새 보고서를 작성하세요.
+        </p>
+
+        <form id="report-form" novalidate hidden>
+          <dl id="meta" class="meta"></dl>
+          <p id="readonly-note" class="note" hidden>
+            기존 보고서는 조회만 할 수 있습니다. 수정과 삭제는 사용할 수 없습니다.
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-category">유형</label>
+              <select id="f-category" class="control"></select>
+            </div>
+            <div class="field">
+              <label for="f-title">제목</label>
+              <input id="f-title" class="control" type="text" maxlength="170" autocomplete="off">
+            </div>
+            <div class="field wide">
+              <label for="f-author">작성자</label>
+              <input id="f-author" class="control" type="text" maxlength="100" autocomplete="off">
+            </div>
+            <div class="field wide">
+              <label for="f-content">본문</label>
+              <textarea id="f-content" class="control" rows="6" maxlength="20000"></textarea>
+            </div>
+            <div class="field wide">
+              <label for="f-overview">검색용 개요 <span class="opt">(10자 이상)</span></label>
+              <textarea id="f-overview" class="control" rows="3" maxlength="1000"></textarea>
+            </div>
+          </div>
+
+          <!-- 유형별 details 입력 항목: app.js가 유형에 맞게 채움 -->
+          <div id="detail-fields" class="form-grid"></div>
+
+          <div class="actions">
+            <button type="button" id="btn-edit" class="btn">수정</button>
+            <button type="button" id="btn-delete" class="btn btn-danger">삭제</button>
+            <button type="submit" id="btn-save" class="btn btn-primary">저장</button>
+            <button type="button" id="btn-cancel" class="btn">취소</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="status" class="status" data-type="info" aria-live="polite">
+      상태 / 오류 메시지 표시 영역
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
