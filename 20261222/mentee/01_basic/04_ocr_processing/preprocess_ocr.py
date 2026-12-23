@@ -39,7 +39,7 @@ def prepare(path):
     # [할 일] OpenCV에서 이 순서에 맞는 변환을 선택해 단일 채널 밝기 배열 gray를 만드세요.
     # [확인] gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요.
     #    figures/ocr_images.png 가운데 그림과 대조하세요.
-    raise NotImplementedError("20261222-B-04-01: TODO 완성 후 다시 실행")
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     # END TODO 20261222-B-04-01
     # TODO 20261222-B-04-02 · Otsu 방식으로 글자와 배경 나누기 [필수]
     # [입력] gray는 8비트 밝기 영상입니다. 어떤 밝기에서 글자와 배경을 나눌지는 아직 결정되지
@@ -48,7 +48,7 @@ def prepare(path):
     #    반환 순서대로 선택된 임계값을 value에, 이진 배열을 binary에 담으세요.
     # [확인] ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통
     #    영상의 binary에는 0과 255만 남습니다.
-    raise NotImplementedError("20261222-B-04-02: TODO 완성 후 다시 실행")
+    value, binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     # END TODO 20261222-B-04-02
     return ref,rgb,gray,value,binary
 
