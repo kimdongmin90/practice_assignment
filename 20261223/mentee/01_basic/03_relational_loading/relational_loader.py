@@ -30,7 +30,8 @@ def insert_rows(cur,table,records,level='basic'):
             # 판단 기준 · ON CONFLICT가 건너뛴 행은 반환되지 않습니다. 입력 행 수로 신규 건수를 세면 재실행 때 틀립니다.
             # 확인 · 기본 난이도에서 동일 자료 두 번째 삽입은 0건입니다.
             # BEGIN 20261223-B-03-04
-            raise NotImplementedError("20261223-B-03-04 · 실제 RETURNING 행이 있을 때만 신규 1건 추가")
+            if cur.fetchone() is not None:
+                inserted += 1
             # END 20261223-B-03-04
     elif level=='intermediate':
         # 100행씩 한 SQL에 넣는다. RETURNING으로 실제 신규 건수를 셈.
@@ -61,7 +62,7 @@ def load_relational(conn,rows,level):
                 # 판단 기준 · 부모 테이블을 먼저 순회해야 외래 키 오류가 생기지 않습니다. 난이도별 적재 방식은 같은 함수가 분기합니다.
                 # 확인 · 각 표에서 시도 수는 신규와 생략의 합입니다.
                 # BEGIN 20261223-B-03-05
-                raise NotImplementedError("20261223-B-03-05 · 각 테이블의 적재 함수 연결")
+                stats[table] = insert_rows(cur, table, rows.get(table, []), level)
                 # END 20261223-B-03-05
                 record_stats(cur,rid,table,stats[table])
             # 같은 키인데 내용이 바뀌었거나 실제 DB의 값이 다르면 commit 전에 중단한다.
