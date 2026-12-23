@@ -32,7 +32,7 @@ def validate_vectors(x,n):
     # 판단 기준 · axis=1은 각 행의 384개 성분을 따라 계산합니다. 전체 배열을 하나의 길이로 줄이지 않습니다.
     # 확인 · 각 길이가 1에 가까워야 합니다.
     # BEGIN 20261223-B-04-03
-    raise NotImplementedError("20261223-B-04-03 · 각 벡터의 L2 길이 계산")
+    norms = np.linalg.norm(x, axis=1)
     # END 20261223-B-04-03
     require(np.allclose(norms,1,atol=1e-4),'정규화 실패')
     return norms
@@ -45,7 +45,7 @@ def encode(model,texts,prefix,batch_size=16):
     # 판단 기준 · E5는 passage와 query의 역할을 구분합니다. 전달된 접두어 끝의 공백도 유지합니다.
     # 확인 · 입력 순서와 길이가 원문 목록과 같습니다.
     # BEGIN 20261223-B-04-01
-    raise NotImplementedError("20261223-B-04-01 · 문서/질의 접두어 붙이기")
+    inputs = [f'{prefix}{t}' for t in texts]
     # END 20261223-B-04-01
     for t in inputs:
         count=len(model.tokenizer(t,add_special_tokens=True,truncation=False)['input_ids'])  # 제공 코드: 자르지 않은 Token 길이 확인
@@ -55,7 +55,13 @@ def encode(model,texts,prefix,batch_size=16):
     # 판단 기준 · normalize_embeddings를 켜 벡터 길이를 맞춥니다. float32는 저장 규격과 일치합니다.
     # 확인 · 입력 n건이면 모양은 n행 × 384열입니다.
     # BEGIN 20261223-B-04-02
-    raise NotImplementedError("20261223-B-04-02 · 실제 Encoder 호출 및 float32 변환")
+    emb = model.encode(
+        inputs,
+        batch_size=batch_size,
+        normalize_embeddings=True,
+        show_progress_bar=False,
+    )
+    x = np.asarray(emb, dtype=np.float32)
     # END 20261223-B-04-02
     validate_vectors(x,len(inputs))
     return x
