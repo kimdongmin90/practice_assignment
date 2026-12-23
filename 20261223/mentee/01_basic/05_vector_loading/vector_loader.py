@@ -19,7 +19,7 @@ def load_embeddings(conn,rows,model,contract,key,batch_size=16):
         # 판단 기준 · 같은 모델로 인코딩한 청크는 다시 계산할 필요가 없습니다. 모델 계약이 달라지면 seen도 달라집니다.
         # 확인 · 같은 모델과 입력의 재실행에서는 pending이 비어야 합니다.
         # BEGIN 20261223-B-05-01
-        raise NotImplementedError("20261223-B-05-01 · 이미 저장된 Chunk는 인코딩 대상에서 제외")
+        pending = [r for r in rows['document_chunks'] if r['chunk_id'] not in seen]
         # END 20261223-B-05-01
         # 모델 추론은 장시간 DB 쓰기 트랜잭션을 잡지 않도록 먼저 수행.
         vectors=enc.encode(model,[r['text'] for r in pending],contract['passage_prefix'],batch_size) if pending else []
@@ -57,7 +57,7 @@ def search(conn,rows,model,contract,key,query,k=5,source_file=None):
     # 판단 기준 · 단건도 배치 차원으로 반환되므로 첫 행을 선택해야 거리 계산의 입력이 됩니다.
     # 확인 · q는 길이 384인 벡터입니다.
     # BEGIN 20261223-B-05-02
-    raise NotImplementedError("20261223-B-05-02 · 검색 질의를 query: 접두어로 인코딩")
+    q = enc.encode(model, [query], contract['query_prefix'])[0]
     # END 20261223-B-05-02
     # 현재 데이터/모델 계약만 검색하고, 교육용 DB에서는 Exact Search를 기본으로 한다.
     with conn.transaction(),conn.cursor() as cur:
