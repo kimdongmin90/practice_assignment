@@ -64,7 +64,7 @@ def check_db(conn):
         # 판단 기준 · 현재 연결이 예상한 DB인지 한 번 더 확인하면 다른 서비스 DB에 DDL이 적용되는 것을 막습니다.
         # 확인 · 이름이 다르면 ValueError로 중단합니다.
         # BEGIN 20261223-B-02-01
-        raise NotImplementedError("20261223-B-02-01 · 현재 연결된 DB가 day04_etl인지 검사")
+        require(db == 'day04_etl', '현재 연결된 DB가 day04_etl이 아닙니다.')
         # END 20261223-B-02-01
         cur.execute("SELECT e.extversion,n.nspname FROM pg_extension e JOIN pg_namespace n ON n.oid=e.extnamespace WHERE e.extname='vector'")
         ext=cur.fetchone()
@@ -85,7 +85,7 @@ def check_schema(conn):
     # 판단 기준 · 열 단위로 조회한 결과에는 같은 테이블이 반복되므로 set으로 중복을 제거합니다.
     # 확인 · 빠진 필수 테이블이 있으면 다음 검사가 중단합니다.
     # BEGIN 20261223-B-02-02
-    raise NotImplementedError("20261223-B-02-02 · 조회 결과의 테이블 이름 집합 만들기")
+    names = {row['table'] for row in inventory}
     # END 20261223-B-02-02
     require(set(ALL_TABLES)<=names,'Schema 누락: sql/schema.sql 실행 여부 확인')
     # 핵심 제약을 실제 DB에서 확인한다. 호환되지 않는 기존 테이블을 덮어쓰지 않는다.
