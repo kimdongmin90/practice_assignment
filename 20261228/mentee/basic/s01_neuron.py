@@ -14,7 +14,7 @@ parts = x * w                   # 같은 위치끼리 곱한다.
 # 할 일  parts의 원소를 모두 더하고 편향 b를 한 번 더해 z에 저장하세요.
 # 힌트   텐서의 .sum()은 여러 칸을 한 숫자로 합칩니다. parts는 이미 x와 w를 곱한 값입니다.
 # 확인   1과 −1이 상쇄되어 z는 0.25입니다. b를 두 번 더하지 마세요.
-raise NotImplementedError("TODO 20261228-B-01-01 · 한 뉴런의 가중합 — 이 줄 전체를 바꾸세요.")
+z = parts.sum() + b
 a = torch.relu(z)
 print("parts", parts.tolist())
 print("z, a", z.item(), a.item())
