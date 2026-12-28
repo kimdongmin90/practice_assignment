@@ -15,7 +15,7 @@ class Model(nn.Module):
         # 할 일  이전 층의 16개 특징을 n_classes개의 점수로 바꾸는 nn.Linear를 self.head에 저장하세요.
         # 힌트   nn.Linear는 받는 칸 수, 보내는 칸 수 순서입니다. 출력층에는 Softmax를 붙이지 않습니다.
         # 확인   Dry Bean의 첫 배치는 [128, 7]입니다. 128은 콩의 개수입니다.
-        raise NotImplementedError("TODO 20261228-B-05-01 · 품종 수만큼 점수 출력 — 이 줄 전체를 바꾸세요.")
+        self.head = nn.Linear(16, n_classes)
         self.relu = nn.ReLU()
         self.dropout = nn.Dropout(drop)  # 기본 0. 7교시 한 조건에서만 확률을 높입니다.
 
