@@ -25,7 +25,7 @@ class Rows(Dataset):
         # 할 일  self.x의 i번째 행과 self.y의 i번째 값을 이 순서로 반환하세요.
         # 힌트   return 뒤에 두 값을 쉼표로 구분합니다. 양쪽 모두 같은 인덱스 [i]를 사용하세요.
         # 확인   Dry Bean 하나는 길이 16인 실수 벡터와 정답 번호 한 개입니다.
-        raise NotImplementedError("TODO 20261228-B-04-01 · 한 콩과 정답 묶기 — 이 줄 전체를 바꾸세요.")
+        return self.x[i], self.y[i]
 
 
 def prepare():
