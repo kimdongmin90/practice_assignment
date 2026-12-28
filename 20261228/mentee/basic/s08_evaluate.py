@@ -29,7 +29,7 @@ def evaluate():
     # 할 일  net의 load_state_dict 메서드에 ck의 "state" 항목을 전달하세요.
     # 힌트   net은 구조만 있는 모델입니다. ck 전체 대신 ck["state"]를 넘기세요.
     # 확인   저장한 층 이름과 모양이 맞으면 복원되고 이어서 평가 모드로 들어갑니다.
-    raise NotImplementedError("TODO 20261228-B-08-01 · 첫 신경망 복원 — 이 줄 전체를 바꾸세요.")
+    net.load_state_dict(ck["state"])
     net.eval()
     def standardized(ids):
         return (d.X[ids] - ck["mean"].numpy()) / ck["std"].numpy()
@@ -56,7 +56,7 @@ def evaluate():
     # 할 일  복원한 my_net 전체를 평가 모드로 바꾸는 메서드를 한 번 호출하세요.
     # 힌트   첫 모델의 net.eval()을 참고하세요. 이번 대상은 my_net입니다.
     # 확인   MyNet reload OK 뒤에 2709가 표시됩니다. 검증 통과 뒤에만 시험을 채점합니다.
-    raise NotImplementedError("TODO 20261228-B-08-02 · 내 신경망을 채점 상태로 전환 — 이 줄 전체를 바꾸세요.")
+    my_net.eval()
     if my_net.training or any(layer.training for layer in my_net.modules()):
         raise SystemExit("B 모델 전체를 평가 모드로 바꿔 주세요. Dropout과 배치 정규화를 확인하세요.")
 
