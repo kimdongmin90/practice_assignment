@@ -14,7 +14,7 @@ def trial_configs():
     # 할 일  기준 모델의 마지막 특징을 25% 더 가리는 실험에 쓸 확률을 extra에 저장하세요.
     # 힌트   0에서 1 사이의 실수로 씁니다. base와 네트워크 내부의 기존 가림은 바꾸지 마세요.
     # 확인   compare.csv에서 drop 조건의 추가 가림만 0.25입니다.
-    raise NotImplementedError("TODO 20261228-B-07-01 · 추가 가림 설정 — 이 줄 전체를 바꾸세요.")
+    extra = 0.25
     return {"base": base, "raw": dict(base, scaled=False),
             "drop": dict(base, drop=extra), "slow": dict(base, lr=C.LEARNING_RATE / 10)}
 
@@ -108,7 +108,7 @@ class Block(nn.Module):
         # 할 일  self.up에 nn.Linear를 저장하세요. 입력은 width칸이고 출력은 32칸입니다.
         # 힌트   nn.Linear(받는 칸 수, 보내는 칸 수) 순서입니다. 위의 WIDTH가 생성자의 width로 전달됩니다.
         # 확인   블록 안에서 [8, width]가 [8, 32]가 됩니다. 여기서 8은 검사할 행 수입니다.
-        raise NotImplementedError("TODO 20261228-B-07-02 · 32칸으로 되돌리기 — 이 줄 전체를 바꾸세요.")
+        self.up = nn.Linear(width, 32)
 
     def forward(self, x):
         delta = self.up(self.down(x))
@@ -118,7 +118,7 @@ class Block(nn.Module):
         # 할 일  B 경로에서 x와 delta를 먼저 더하세요. 그 합에 torch.relu를 적용해 반환하세요.
         # 힌트   바로 위의 A는 delta만 씁니다. 한 줄로 return 뒤에 계산한 결과를 적으세요.
         # 확인   x가 [3, 1], delta가 [−1, 2]이면 B는 [2, 3]입니다. A는 [0, 2]입니다.
-        raise NotImplementedError("TODO 20261228-B-07-03 · 수정량을 원래 특징에 더하기 — 이 줄 전체를 바꾸세요.")
+        return torch.relu(x + delta)
 
 
 class MyNet(nn.Module):
@@ -130,7 +130,7 @@ class MyNet(nn.Module):
         # 할 일  self.blocks에 nn.Sequential을 저장하세요. 안에 Block(width, skip)을 새로 두 번 만들어 순서대로 넣으세요.
         # 힌트   nn.Sequential(첫 모듈, 둘째 모듈) 모양입니다. 같은 객체를 두 번 쓰지 마세요.
         # 확인   검사에서 독립 블록 2개가 나옵니다. Dry Bean에서 너비 16은 3,399개, 8은 2,327개입니다.
-        raise NotImplementedError("TODO 20261228-B-07-04 · 내 신경망에 블록 두 개 넣기 — 이 줄 전체를 바꾸세요.")
+        self.blocks = nn.Sequential(Block(width, skip), Block(width, skip))
         self.head = nn.Sequential(nn.Linear(32, 16), nn.ReLU(), nn.Linear(16, classes))
 
     def forward(self, x):
