@@ -17,12 +17,12 @@ Z = X @ W1.T + b1
 # 할 일  네 입력의 가중합 Z에 torch.relu를 적용해 대문자 H에 저장하세요.
 # 힌트   한 행씩 반복할 필요 없이 [4, 2] 텐서 전체를 넘깁니다.
 # 확인   첫 행과 마지막 행은 [0, 0]입니다. 두 값이 다르면 한 뉴런만 1입니다.
-raise NotImplementedError("TODO 20261228-I-02-01 · 두 은닉 뉴런 켜기 — 이 줄 전체를 바꾸세요.")
+H = torch.relu(Z)
 # TODO 20261228-I-02-02 · 출력층 점수 [필수]
 # 할 일  H와 W2의 전치 행렬을 @로 곱한 후 b2를 더해 score에 저장하세요.
 # 힌트   W2.T는 [2, 1]입니다. H의 열 수가 오른쪽 행렬의 행 수와 맞아야 합니다.
 # 확인   score는 [4, 1]이고 첫 점수는 −0.5입니다. 아직 참·거짓으로 바꾸지 마세요.
-raise NotImplementedError("TODO 20261228-I-02-02 · 출력층 점수 — 이 줄 전체를 바꾸세요.")
+score = H @ W2.T + b2
 pred = (score[:, 0] > 0).long()
 print("Z", Z.tolist())
 print("H", H.tolist())
