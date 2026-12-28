@@ -20,7 +20,7 @@ def forward():
     # 할 일  pred에서 target을 뺀 차이를 제곱하고 절반을 곱해 loss에 저장하세요.
     # 힌트   제곱은 ** 2입니다. 기울기를 구할 때까지 .item()으로 숫자를 꺼내지 마세요.
     # 확인   첫 예측은 1.5, 목표는 1입니다. 손실은 0.125입니다.
-    raise NotImplementedError("TODO 20261228-B-03-01 · 얼마나 틀렸는지 계산 — 이 줄 전체를 바꾸세요.")
+    loss = 0.5 * (pred - target) ** 2
     return z, a, pred, loss
 
 z, a, pred, loss = forward()
