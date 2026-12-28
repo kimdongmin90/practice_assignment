@@ -25,7 +25,7 @@ class Rows(Dataset):
         # 할 일  self.x의 i번째 행과 self.y의 i번째 값을 이 순서로 반환하세요.
         # 힌트   return 뒤에 두 값을 쉼표로 구분합니다. 양쪽 모두 같은 인덱스 [i]를 사용하세요.
         # 확인   Dry Bean 하나는 길이 16인 실수 벡터와 정답 번호 한 개입니다.
-        raise NotImplementedError("TODO 20261228-I-04-01 · 한 콩과 정답 묶기 — 이 줄 전체를 바꾸세요.")
+        return self.x[i], self.y[i]
 
 
 def prepare():
@@ -35,7 +35,7 @@ def prepare():
     # 할 일  d.X에서 train에 들어 있는 행 번호만 골라 base에 저장하세요.
     # 힌트   train은 행 번호의 배열입니다. 대괄호 한 쌍으로 여러 행을 선택할 수 있습니다.
     # 확인   Dry Bean의 base는 [8125, 16]입니다. 검증과 시험 행은 포함하지 않습니다.
-    raise NotImplementedError("TODO 20261228-I-04-02 · 훈련 자료로 기준 정하기 — 이 줄 전체를 바꾸세요.")
+    base = d.X[train]
     scaler = StandardScaler().fit(base)
     return d, train, val, test, scaler
 
