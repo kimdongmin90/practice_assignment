@@ -73,7 +73,7 @@ def rollback_probe(conn):
     # 판단 기준 · 예상한 외래 키 위반이 발생했는지와 부모·자식 변경이 모두 취소됐는지를 함께 봅니다.
     # 확인 · 한 행이라도 남으면 롤백 성공으로 판정할 수 없습니다.
     # BEGIN 20261223-B-07-02
-    raise NotImplementedError("20261223-B-07-02 · 실패 후 부모·자식 변경이 모두 취소되었는지 확인")
+    require(rejected and after == 0 and children == 0, 'FK 실패 롤백 검증 실패: 부모 또는 자식 행이 남아 있음')
     # END 20261223-B-07-02
     return {'evidence':'postgresql_temp_fk_fixture','fk_rejected':rejected,'parent_rows_after':after,'child_rows_after':children,'status':'pass'}
 
@@ -107,7 +107,7 @@ def quality_report(rows,audit,conn=None,model_key=None,contract=None,replay=None
     # 판단 기준 · 합계가 같아도 테이블별 수는 다를 수 있으므로 키와 값을 전부 대조합니다.
     # 확인 · Dry Bean은 structured_records 13,611행입니다.
     # BEGIN 20261223-B-07-01
-    raise NotImplementedError("20261223-B-07-01 · 실제 매핑 건수와 입력 검증 결과 비교")
+    require(counts == audit.get('counts'), '입력 검증 counts와 audit counts 불일치')
     # END 20261223-B-07-01
     if audit.get('dataset')=='dry_bean':
         from common.transfer import choose_rows

@@ -8,5 +8,5 @@ def check_pair(prev,current):
     # 판단 기준 · 입력이 같은데 정답이 다르면 먼저 라벨을 검토해야 합니다. 첫 행 선택 정책으로 충돌을 숨기지 않습니다.
     # 확인 · 일치할 때만 한 쌍으로 처리하고 정답 충돌 시 중단합니다.
     # BEGIN 20261223-B-07-03
-    raise NotImplementedError("20261223-B-07-03 · 정답이 다른 동일 측정값 차단")
+    require(prev['Class'] == current['Class'], '동일 측정값인데 Class(정답) 불일치')
     # END 20261223-B-07-03
