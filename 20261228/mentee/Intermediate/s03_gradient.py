@@ -20,7 +20,7 @@ def forward():
     # 할 일  pred에서 target을 뺀 차이를 제곱하고 절반을 곱해 loss에 저장하세요.
     # 힌트   제곱은 ** 2입니다. 기울기를 구할 때까지 .item()으로 숫자를 꺼내지 마세요.
     # 확인   첫 예측은 1.5, 목표는 1입니다. 손실은 0.125입니다.
-    raise NotImplementedError("TODO 20261228-I-03-01 · 얼마나 틀렸는지 계산 — 이 줄 전체를 바꾸세요.")
+    loss = 0.5 * (pred - target) ** 2
     return z, a, pred, loss
 
 z, a, pred, loss = forward()
@@ -29,7 +29,7 @@ print("forward", [t.item() for t in (z, a, pred, loss)])
 # 할 일  loss 텐서에서 역전파 메서드를 한 번 호출하세요.
 # 힌트   .backward()는 각 파라미터의 .grad를 채웁니다. 반환값을 loss에 넣지 마세요.
 # 확인   w1의 기울기는 1.5입니다. 아래의 작은 수 변화로 구한 값과 비교하세요.
-raise NotImplementedError("TODO 20261228-I-03-02 · 기울기 계산 — 이 줄 전체를 바꾸세요.")
+loss.backward()
 print("grad", [p.grad.item() for p in params])
 
 # 손실의 기울기를 아주 작은 차이로 검산한다.
