@@ -18,13 +18,14 @@ def run(path):
     # 할 일　h에 nn.MaxPool2d(2)를 적용해 pooled에 담으세요. 그 결과에
     # 　　　nn.AdaptiveAvgPool2d(1)을 적용해 gap에 담습니다.
     # 확인　공간 크기가 128 → 64 → 1이 됩니다. 채널 수는 8입니다.
-    raise NotImplementedError("TODO 20261229-B-03-01 · 풀링과 공간 평균")
+    pooled = nn.MaxPool2d(2)(h)
     # TODO 20261229-B-03-02 · 첫 채널 검산 [필수]
     # 입력　pooled의 모양은 [1,8,64,64]입니다. gap은 채널별 평균입니다.
     # 할 일　풀링을 마친 pooled에서 첫 사진의 첫 채널만 고르세요. 남은 64×64 값 전체의 평균을
     # 　　　direct에 담습니다.
     # 확인　direct와 gap[0,0,0,0]은 같습니다.
-    raise NotImplementedError("TODO 20261229-B-03-02 · 첫 채널 검산")
+    gap = nn.AdaptiveAvgPool2d(1)(pooled)
+    direct = pooled[0, 0].mean()
     print(h.shape, pooled.shape, gap.shape, direct.item(), gap[0, 0, 0, 0].item())
     assert pooled.shape == (1, 8, 64, 64) and gap.shape == (1, 8, 1, 1)
     torch.testing.assert_close(direct, gap[0, 0, 0, 0])
