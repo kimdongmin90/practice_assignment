@@ -16,14 +16,16 @@ def train_step(net, opt, x, y):
     # 할 일　net에 이미지 배치 x를 넣어 scores를 만드세요. 원점수와 정답 번호 y를 이 순서로
     # 　　　nn.functional.cross_entropy에 전달해 loss로 저장합니다.
     # 확인　loss는 한 배치의 평균 손실입니다. Softmax를 먼저 적용하지 않습니다.
-    raise NotImplementedError("TODO 20261229-B-05-01 · 손실 계산")
+    scores = net(x)
+    loss = nn.functional.cross_entropy(scores, y)
     # TODO 20261229-B-05-02 · 가중치 갱신 [필수]
     # 입력　loss는 현재 배치 손실이고 opt는 AdamW입니다.
     # 할 일　loss의 backward()로 기울기를 계산하고 opt의 step()으로 한 번만 갱신합니다.
     # 　　　위에 있는 zero_grad와 아래 return은 유지하세요.
     # 확인　기울기를 계산한 후에만 가중치를 바꿉니다. 잘못된 순서나 생략은 본 학습 전 간이 검사에서
     # 　　　확인합니다.
-    raise NotImplementedError("TODO 20261229-B-05-02 · 가중치 갱신")
+    loss.backward()
+    opt.step()
     # argmax(1)은 사진마다 가장 큰 점수의 열을 고릅니다. y와 비교해 이번 배치의 정답 개수를 셉니다.
     return loss.item(), int((scores.detach().argmax(1) == y).sum().item())
 
@@ -40,7 +42,7 @@ def summarize(history):
     # 할 일　best 행의 acc에서 base 행의 acc를 빼고 100을 곱한 값을 gain에 넣으세요.
     # 　　　내려갔을 때도 부호를 그대로 남기세요.
     # 확인　예를 들어 0.2에서 0.5가 되면 +30%p입니다. 하락도 그대로 기록합니다.
-    raise NotImplementedError("TODO 20261229-B-05-03 · 검증 정확도 차이")
+    gain = (best["acc"] - base["acc"]) * 100
     print("0회 대비 검증 정확도 변화", round(gain, 2), "%p")
 
     return best["epoch"], gain
