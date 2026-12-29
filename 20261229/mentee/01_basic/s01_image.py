@@ -21,7 +21,7 @@ def run(path):
     # 할 일　x 앞에 사진 수를 뜻하는 축 하나를 붙이세요. unsqueeze의 위치로 0을 지정해 batch에
     # 　　　담습니다.
     # 확인　batch.shape은 [1,3,128,128]입니다. 사진 수만 앞에 추가됩니다.
-    raise NotImplementedError("TODO 20261229-B-01-01 · 한 장에 배치 축 추가")
+    batch = x.unsqueeze(0)
     print("사진 → 배치", x.shape, batch.shape)
     assert tuple(batch.shape) == (1, 3, 128, 128)
 
