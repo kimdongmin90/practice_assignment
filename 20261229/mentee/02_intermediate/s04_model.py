@@ -20,13 +20,18 @@ def pair(a, b):
     # 할 일　a에서 b로 바꾸는 합성곱, BatchNorm2d(b), ReLU를 layers에 차례로 담으세요.
     # 　　　커널 3, 패딩 1, bias=False를 지정합니다.
     # 확인　첫 묶음은 3채널을 32채널로 바꿉니다.
-    raise NotImplementedError("TODO 20261229-I-04-01 · 채널 폭 변경")
+    layers = [nn.Conv2d(a, b, kernel_size=3, padding=1, bias=False),
+        nn.BatchNorm2d(b),
+        nn.ReLU()]
     # TODO 20261229-I-04-02 · 폭을 유지한 채 한 번 더 계산 [필수]
     # 입력　현재 채널은 b입니다.
     # 할 일　layers.extend로 b→b 합성곱, BatchNorm2d(b), ReLU,
     # 　　　MaxPool2d(2)를 추가하세요. 커널 3, 패딩 1, bias=False입니다.
     # 확인　커널 3, 패딩 1, 편향 없음입니다. 블록당 한 번만 공간이 줄어듭니다.
-    raise NotImplementedError("TODO 20261229-I-04-02 · 폭을 유지한 채 한 번 더 계산")
+    layers.extend([nn.Conv2d(b, b, kernel_size=3, padding=1, bias=False),
+        nn.BatchNorm2d(b),
+        nn.ReLU(),
+        nn.MaxPool2d(2)])
     return nn.Sequential(*layers)
 
 
@@ -36,7 +41,11 @@ def intermediate(k):
     # 할 일　pair를 각각 새로 호출해 3→32, 32→64, 64→128 순서로 blocks 리스트에
     # 　　　넣으세요.
     # 확인　224 입력은 높이가 112, 56, 28로 줄고 채널은 32, 64, 128로 늘어납니다.
-    raise NotImplementedError("TODO 20261229-I-04-03 · 세 묶음 연결")
+    blocks = [
+        pair(3, 32),
+        pair(32, 64),
+        pair(64, 128),
+    ]
     return nn.Sequential(*blocks, nn.Dropout(0.3), head(128, k))
 
 
