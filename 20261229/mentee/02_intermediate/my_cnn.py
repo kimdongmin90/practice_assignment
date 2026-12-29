@@ -23,7 +23,13 @@ class Residual(nn.Module):
         # 　　　→ 3×3 합성곱 → 배치 정규화 순입니다. 두 합성곱은 stride=1, padding=1,
         # 　　　bias=False입니다. 마지막 정규화 뒤에는 아직 ReLU를 쓰지 마세요.
         # 확인　입력과 self.main의 출력은 모두 [B,c,H,W]입니다. 수정량 Δ는 음수도 될 수 있습니다.
-        raise NotImplementedError("TODO 20261229-I-07-04 · 잔차 블록의 수정 경로 만들기")
+        self.main = nn.Sequential(
+            nn.Conv2d(c, c, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(c),
+            nn.ReLU(),
+            nn.Conv2d(c, c, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(c),
+        )
 
     def forward(self, x):
         delta = self.main(x)
@@ -33,7 +39,7 @@ class Residual(nn.Module):
         # 　　　x는 수정하지 마세요.
         # 확인　한 위치에서 x가 3이고 delta가 −1이면 결과는 2입니다. delta가 −5이면 결과는
         # 　　　0입니다.
-        raise NotImplementedError("TODO 20261229-I-07-05 · 입력과 수정량을 더한 뒤 활성화하기")
+        return torch.relu(x + delta)
 
 
 def transition(c):
@@ -61,7 +67,12 @@ def build(k=10, width=None):
     # 　　　ReLU, 2×2 최대 풀링(stride=2) 순입니다.
     # 확인　한 변은 224 → 112 → 56, 또는 128 → 64 → 32가 됩니다. 채널은 두 경우 모두
     # 　　　w입니다.
-    raise NotImplementedError("TODO 20261229-I-07-06 · 이미지를 첫 특징 맵으로 변환하기")
+    layers.extend([
+        nn.Conv2d(3, w, 3, stride=2, padding=1, bias=False),
+        nn.BatchNorm2d(w),
+        nn.ReLU(),
+        nn.MaxPool2d(2, stride=2),
+    ])
 
     # TODO 20261229-I-07-07 · 두 잔차 블록과 두 전환 연결하기 [필수]
     # 입력　layers에는 입구의 네 층이 있습니다. Residual(c)는 같은 채널과 공간 크기를 유지하는
@@ -71,7 +82,10 @@ def build(k=10, width=None):
     # 　　　넣으세요.
     # 확인　입력이 224이면 잔차 블록의 한 변은 각각 56과 28입니다. 마지막 전환의 출력은
     # 　　　[B,4w,14,14]입니다.
-    raise NotImplementedError("TODO 20261229-I-07-07 · 두 잔차 블록과 두 전환 연결하기")
+    layers.append(Residual(w))
+    layers.extend(transition(w))
+    layers.append(Residual(2 * w))
+    layers.extend(transition(2 * w))
 
     # TODO 20261229-I-07-08 · 공간 평균에서 분류 점수까지 연결하기 [필수]
     # 입력　layers의 마지막 층은 4*w개 채널을 냅니다. k는 이번 데이터의 클래스 개수입니다.
@@ -80,7 +94,12 @@ def build(k=10, width=None):
     # 　　　마세요.
     # 확인　128, 224 두 입력 모두 결과는 [B,k]입니다. 10종에 w가 16이면 입력 특징 64개,
     # 　　　24이면 96개를 사용합니다.
-    raise NotImplementedError("TODO 20261229-I-07-08 · 공간 평균에서 분류 점수까지 연결하기")
+    layers.extend([
+        nn.AdaptiveAvgPool2d(1),
+        nn.Flatten(),
+        nn.Linear(4 * w, k),
+    ])
+    
     return nn.Sequential(*layers)
 
 

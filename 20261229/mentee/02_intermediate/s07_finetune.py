@@ -13,8 +13,8 @@ def open_blocks(net, mode):
     # 할 일　net.layer3와 net.layer4에 각각 requires_grad_(True)를 적용하세요.
     # 　　　fc는 이미 열려 있으니 그대로 둡니다.
     # 확인　10종이면 10,498,570개가 학습 대상입니다.
-    raise NotImplementedError("TODO 20261229-I-07-01 · 두 묶음 열기")
-
+    net.layer3.requires_grad_(True)
+    net.layer4.requires_grad_(True)
 
 def set_training(net, mode):
     # 검증이 eval로 끝나므로 각 훈련 회차가 시작될 때 다시 설정합니다.
@@ -26,7 +26,9 @@ def set_training(net, mode):
     # 할 일　mode가 two일 때 net.layer3과 net.layer4에 각각 train()을 호출하세요.
     # 　　　나머지 본체는 eval 상태로 유지합니다.
     # 확인　고정한 블록의 running_mean은 그대로입니다.
-    raise NotImplementedError("TODO 20261229-I-07-02 · 정규화 통계 조정")
+    if mode == "two":
+        net.layer3.train()
+        net.layer4.train()
 
 
 def fine_optimizer(net):
@@ -40,7 +42,10 @@ def fine_optimizer(net):
     # 할 일　groups를 딕셔너리 두 개의 리스트로 만드세요. 첫 항목은 body와 1e-4, 둘째는
     # 　　　net.fc.parameters()와 1e-3을 각각 params와 lr 키에 넣습니다.
     # 확인　두 그룹에서 본체의 학습률은 새 층의 1/10입니다.
-    raise NotImplementedError("TODO 20261229-I-07-03 · 기존 층과 새 층의 학습률 분리")
+    groups = [
+        {"params": body, "lr": 1e-4},
+        {"params": net.fc.parameters(), "lr": 1e-3},
+    ]
     return torch.optim.AdamW(groups)
 
 
