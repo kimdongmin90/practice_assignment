@@ -36,14 +36,14 @@ def train_batch(model, opt, x, y, trace=False):
     # 할 일  opt의 zero_grad를 호출하면서 set_to_none을 True로 지정하세요.
     # 힌트   이번 배치의 순전파 전에 호출합니다. 다음 줄의 logits 계산은 그대로 둡니다.
     # 확인   이번 배치의 역전파로 새 기울기가 생성됩니다.
-    raise NotImplementedError("TODO 20261228-I-06-01 · 이전 배치 기울기 비우기 — 이 줄 전체를 바꾸세요.")
+    opt.zero_grad(set_to_none = True)
     logits = model(x)
     loss = nn.functional.cross_entropy(logits, y)
     # TODO 20261228-I-06-02 · 손실을 각 층에 전달 [필수]
     # 할 일  현재 배치의 loss에서 역전파를 한 번 실행하세요.
     # 힌트   텐서의 .backward()를 사용합니다. 아래에 이미 있는 opt.step()을 이 줄에 추가하지 마세요.
     # 확인   first_step.json에서 첫 가중치의 기울기와 갱신 전후 값을 비교하세요.
-    raise NotImplementedError("TODO 20261228-I-06-02 · 손실을 각 층에 전달 — 이 줄 전체를 바꾸세요.")
+    loss.backward()
     if trace:
         grad = {name: layer.weight.grad.norm().item() for name, layer in model.named_modules()
                 if isinstance(layer, nn.Linear)}
