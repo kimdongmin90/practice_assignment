@@ -13,7 +13,7 @@ def check_reload(z, saved):
     # 할 일　z와 saved의 각 행에서 가장 큰 점수의 열 번호를 argmax(dim=1)로 구하세요. 두
     # 　　　번호 벡터를 torch.equal로 비교한 결과를 same에 저장합니다.
     # 확인　same은 True여야 합니다. 이어지는 점수 허용 오차 검사도 통과해야 합니다.
-    raise NotImplementedError("TODO 20261229-B-08-01 · 시험 전 복원 대조")
+    same = torch.equal(z.argmax(dim=1), saved.argmax(dim=1))
     if not same:
         raise ValueError("검증 예측 불일치. 클래스 순서와 입력 변환을 확인하세요.")
     torch.testing.assert_close(z, saved, atol=1e-4, rtol=1e-4)
@@ -26,7 +26,7 @@ def analyze(cm):
     # 할 일　cm.diagonal()에서 실제와 예측이 같은 칸만 뽑아 합산하세요. item()으로 파이썬 정수
     # 　　　correct를 만드세요.
     # 확인　[[3,1],[2,4]]에서는 correct가 정수 7이어야 합니다.
-    raise NotImplementedError("TODO 20261229-B-08-02 · 정답 수")
+    correct = int(cm.diagonal().sum().item())
 
     precision = cm.diagonal() / cm.sum(0).clamp_min(1)
     recall = cm.diagonal() / cm.sum(1).clamp_min(1)
