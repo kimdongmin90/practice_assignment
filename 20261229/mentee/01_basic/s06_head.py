@@ -13,7 +13,8 @@ def replace_head(net, k):
     # 할 일　교체 전 net.fc.in_features를 width에 담고, 입력 width와 출력 k를 받는
     # 　　　새 nn.Linear를 net.fc에 등록하세요.
     # 확인　10종이면 가중치 512×10과 편향 10개입니다.
-    raise NotImplementedError("TODO 20261229-B-06-01 · 새 분류기 연결")
+    width = net.fc.in_features
+    net.fc = nn.Linear(width, k)
     print("분류기", width, "→", k, "파라미터", (width + 1) * k)
 
 
@@ -23,7 +24,8 @@ def freeze(net):
     # 할 일　net 전체의 requires_grad_에 False를 적용한 다음 새 net.fc만 True로
     # 　　　여세요. 이미 제공된 eval과 train 호출은 유지합니다.
     # 확인　fc.weight와 fc.bias만 기울기를 계산합니다.
-    raise NotImplementedError("TODO 20261229-B-06-02 · 분류기만 열기")
+    net.requires_grad_(False)
+    net.fc.requires_grad_(True)
     # 동결한 본체의 누적 평균을 유지하고 새 분류기만 훈련 모드로 둡니다.
     net.eval()
     net.fc.train()
