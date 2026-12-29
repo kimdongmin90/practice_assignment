@@ -13,7 +13,8 @@ def open_blocks(net, mode):
     # 할 일　이미 열린 fc를 유지하세요. net.layer4의 requires_grad_에 True를
     # 　　　적용합니다. layer1~3은 그대로 둡니다.
     # 확인　10종이면 last의 학습 파라미터는 8,398,858개입니다.
-    raise NotImplementedError("TODO 20261229-B-07-01 · 마지막 블록 묶음 열기")
+    if mode == "last":
+        net.layer4.requires_grad_(True)
 
 
 def set_training(net, mode):
@@ -36,7 +37,10 @@ def fine_optimizer(net):
     # 할 일　groups를 딕셔너리 두 개의 리스트로 만드세요. 첫 항목은 body와 1e-4, 둘째는
     # 　　　net.fc.parameters()와 1e-3을 각각 params와 lr 키에 넣습니다.
     # 확인　두 그룹에서 본체의 학습률은 새 층의 1/10입니다.
-    raise NotImplementedError("TODO 20261229-B-07-02 · 기존 층과 새 층의 학습률 분리")
+    groups = [
+        {"params": body, "lr": 1e-4},
+        {"params": net.fc.parameters(), "lr": 1e-3},
+    ]
     return torch.optim.AdamW(groups)
 
 
