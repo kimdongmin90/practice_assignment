@@ -18,13 +18,13 @@ def run(path):
         # 할 일　반복문 안에서 매번 새 nn.Conv2d를 conv에 넣으세요. 입력은 3, 출력은 width,
         # 　　　커널은 3, 패딩은 1이고 편향을 포함합니다.
         # 확인　공간은 128 × 128이고 출력 채널만 바뀝니다.
-        raise NotImplementedError("TODO 20261229-I-02-01 · 필터 수 변경")
+        conv = nn.Conv2d(3, width, kernel_size=3, padding=1, bias=True)
         # TODO 20261229-I-02-02 · 편향까지 집계 [필수]
         # 입력　conv.weight와 conv.bias는 서로 다른 텐서입니다.
         # 할 일　conv.weight와 conv.bias 각각의 numel()을 구하세요. 두 원소 수를 더해 정수
         # 　　　total에 담습니다.
         # 확인　width가 16이면 448개, 64이면 1,792개입니다.
-        raise NotImplementedError("TODO 20261229-I-02-02 · 편향까지 집계")
+        total = conv.weight.numel() + conv.bias.numel()
         print(width, conv(x).shape, total)
         assert total == width * 28 and conv(x).shape == (1, width, 128, 128)
 
