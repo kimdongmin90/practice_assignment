@@ -17,7 +17,7 @@ def run(path):
     # 할 일　nn.Conv2d로 입력 3채널과 출력 32채널을 연결하세요. 커널 3과 패딩 1을 유지하고 이동
     # 　　　간격만 2로 바꿔 conv에 담습니다.
     # 확인　출력 공간 크기가 64 × 64로 줄어듭니다.
-    raise NotImplementedError("TODO 20261229-B-02-01 · 한 칸 대신 두 칸씩 이동")
+    conv = nn.Conv2d(3, 32, kernel_size=3, stride=2, padding=1)
     z = conv(x)
     print("필터", conv.weight.shape, "출력", z.shape)
     assert z.shape == (1, 32, 64, 64)
