@@ -18,7 +18,7 @@ def run(path):
     # 할 일　nn.Sequential로 채널 8개를 받는 nn.BatchNorm2d와
     # 　　　nn.Dropout(0.4)을 순서대로 묶어 block에 담습니다.
     # 확인　첫 모듈의 running_mean에는 8개 값이 있습니다.
-    raise NotImplementedError("TODO 20261229-I-03-01 · 두 층을 연결")
+    block = nn.Sequential(nn.BatchNorm2d(8), nn.Dropout(0.4))
     for is_train in (True, False):
         # TODO 20261229-I-03-02 · 학습과 평가 모드 전환 [필수]
         # 입력　is_train이 True와 False로 바뀝니다.
@@ -26,7 +26,8 @@ def run(path):
         # 　　　복제해 before에 저장한 뒤 아래 두 호출을 비교합니다.
         # 확인　훈련 모드에서는 누적 평균이 바뀌고, 평가 모드에서는 그대로입니다. 같은 입력의 두 출력도
         # 　　　대조합니다.
-        raise NotImplementedError("TODO 20261229-I-03-02 · 학습과 평가 모드 전환")
+        block.train(is_train)
+        before = block[0].running_mean.clone()
         first, second = block(h), block(h)
         changed = not torch.equal(before, block[0].running_mean)
         print(
