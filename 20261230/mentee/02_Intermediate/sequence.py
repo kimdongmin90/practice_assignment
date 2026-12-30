@@ -62,13 +62,13 @@ def features(dates, values, mean, std):
     # values는 GWh 목록 또는 텐서입니다. float32로 변환하고 전달받은 평균을 뺀 뒤 표준편차로 나누세요.
     # 결과 z의 길이는 날짜 수와 같습니다. 현재 창이나 검증 자료로 통계를 다시 계산하지 마세요.
     # BEGIN 20261230-I-01-01
-    raise Need("20261230-I-01-01")
+    z = (torch.as_tensor(values, dtype=torch.float32)-mean) / std
     # END 20261230-I-01-01
     # TODO 20261230-I-01-02 · 하루 세 특성 묶기 [필수]
     # z와 라디안 phase가 준비된 상태입니다. 표준화 소비량, 요일 사인, 요일 코사인 순서로 새 축을 만드세요.
     # [날짜 수, 3] 텐서를 반환합니다. 7일 간격인 두 행에서 뒤 두 열이 같은지 확인하세요.
     # BEGIN 20261230-I-01-02
-    raise Need("20261230-I-01-02")
+    return torch.stack([z, phase.sin(), phase.cos()], dim=-1)
     # END 20261230-I-01-02
 
 
@@ -79,7 +79,7 @@ def windows(x, values):
     # 각 t 직전 N행만 잘라 표본 축으로 쌓아 X에 저장합니다. 정답 날짜 t는 창에서 제외합니다.
     # 전체 자료에서 [4355, 28, 3]인지, 첫 창이 1월 1~28일인지 확인하세요.
     # BEGIN 20261230-I-01-03
-    raise Need("20261230-I-01-03")
+    X = torch.stack([x[t - N : t] for t in range(N, len(x))])
     # END 20261230-I-01-03
     y = values[N:]
     return X, y
