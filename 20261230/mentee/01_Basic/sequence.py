@@ -103,14 +103,20 @@ class Forecast(nn.Module):
             # 날짜별 특성 3개를 width차원으로 바꾸는 선형층을 self.proj에 지정하세요.
             # [B, 28, 3]에서 앞 두 축은 그대로 두고 마지막 축만 바꿉니다.
             # BEGIN 20261230-B-04-01
-            raise Need("20261230-B-04-01")
+            self.proj = nn.Linear(3, width)
             # END 20261230-B-04-01
             self.pos = nn.Parameter(torch.randn(1, N, width)*0.02)
             # TODO 20261230-B-04-02 · 단일 인코더 층 구성하기 [필수]
             # 모델 폭 width에 헤드 4개, FFN 중간 폭 64, 드롭아웃 0.1인 인코더 층 하나를 self.body에 지정하세요.
             # 배치 축을 앞에 둡니다. 헤드 하나당 8차원이고 출력은 [B, 28, 32]여야 합니다.
             # BEGIN 20261230-B-04-02
-            raise Need("20261230-B-04-02")
+            self.body = nn.TransformerEncoderLayer(
+                d_model=width,
+                nhead=4,
+                dim_feedforward=64,
+                dropout=0.1,
+                batch_first=True,
+            )
             # END 20261230-B-04-02
         else:
             raise ValueError(kind)
