@@ -94,7 +94,7 @@ class Forecast(nn.Module):
             # 하루 특성 수는 3개, 상태 차원은 인자 width입니다. 단방향 기본 RNN을 생성해 self.body에 담으세요.
             # 입력 축은 [표본, 시간, 특성]입니다. 16개 표본을 넣어 [16, 28, 32]가 나오는지 확인하세요.
             # BEGIN 20261230-I-02-01
-            raise Need("20261230-I-02-01")
+            self.body = nn.RNN(input_size=3, hidden_size=width, batch_first=True)
             # END 20261230-I-02-01
         elif kind == "lstm":
             # TODO 20261230-I-03-01 · LSTM 생성하기 [필수]

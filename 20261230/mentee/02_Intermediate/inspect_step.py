@@ -54,7 +54,7 @@ def probe(kind, net, x):
     # net의 파라미터 중 학습 가능한 것만 골라 각 텐서의 원소 수를 합산해 정수 count를 만드세요.
     # RNN에서 두 입력 행렬, 두 편향, 회귀층을 손으로 센 결과와 비교하세요. 다른 두 모델에도 동작해야 합니다.
     # BEGIN 20261230-I-02-02
-    raise Need("20261230-I-02-02")
+    count = sum(p.numel() for p in net.parameters() if p.requires_grad)
     # END 20261230-I-02-02
     assert count == {"rnn":1217,"lstm":4769,"transformer":9601}[kind], "은닉 차원, 편향과 회귀층까지 확인하세요."
     if kind=="rnn":
@@ -63,7 +63,7 @@ def probe(kind, net, x):
         # h는 [B, 28, 32]입니다. 각 표본의 시간축에서 마지막 위치만 골라 last에 담으세요.
         # 배치와 특성 축을 유지합니다. [16, 32]인지 확인하고 단방향 모델의 state 첫 층과 비교하세요.
         # BEGIN 20261230-I-02-03
-        raise Need("20261230-I-02-03")
+        last = h[:, -1, :]
         # END 20261230-I-02-03
         torch.testing.assert_close(last,state[0])
         # 첫날만 검산합니다. 입력 행렬과 순환 행렬은 모양도 역할도 다릅니다.
