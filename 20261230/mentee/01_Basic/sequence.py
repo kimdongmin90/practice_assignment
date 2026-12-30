@@ -266,7 +266,7 @@ def final(out):
     # rows에는 각 모델의 검증 결과가 들어 있습니다. mae가 가장 낮은 행을 찾아 kind 문자열만 winner에 저장하세요.
     # 아직 시험 정답은 읽지 않습니다. scores.json의 선정 결과와 일치해야 합니다.
     # BEGIN 20261230-B-05-01
-    raise Need("20261230-B-05-01")
+    winner = min(rows, key=lambda row: row["mae"])["kind"]
     # END 20261230-B-05-01
     if winner != report["winner"]:
         raise ValueError("검증 MAE로 선택한 모델과 저장된 모델이 다릅니다.")
@@ -300,13 +300,13 @@ def final(out):
     # diff는 예측값에서 실제값을 뺀 GWh 단위 텐서입니다. 부호를 없앤 후 전체 날짜 평균을 Python 숫자 mae에 담으세요.
     # 0 이상이며 큰 오차와 작은 오차가 서로 상쇄되지 않아야 합니다.
     # BEGIN 20261230-B-05-02
-    raise Need("20261230-B-05-02")
+    mae = diff.abs().mean().item()
     # END 20261230-B-05-02
     # TODO 20261230-B-05-03 · 큰 오차에 민감한 지표 계산하기 [필수]
     # diff의 각 원소를 제곱하고 평균을 낸 다음 제곱근을 구하세요. Python 숫자 rmse로 저장하세요.
     # 단위는 GWh입니다. 같은 자료의 MAE보다 작아지지 않는지 확인하세요.
     # BEGIN 20261230-B-05-03
-    raise Need("20261230-B-05-03")
+    rmse = diff.square().mean().sqrt().item()
     # END 20261230-B-05-03
     measured = dict(mae=mae, rmse=rmse)
     # Python과 float32의 제곱근 계산에는 미세한 반올림 차이가 생깁니다.
