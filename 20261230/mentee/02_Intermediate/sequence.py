@@ -101,7 +101,7 @@ class Forecast(nn.Module):
             # RNN과 같은 일별 입력 크기와 은닉 차원을 갖는 LSTM을 self.body에 지정하세요.
             # 배치 축을 맨 앞에 두세요. 은닉상태와 셀 상태가 각각 [1, B, 32]인지 확인하세요.
             # BEGIN 20261230-I-03-01
-            raise Need("20261230-I-03-01")
+            self.body = nn.LSTM(input_size=3, hidden_size=width, batch_first=True)
             # END 20261230-I-03-01
         elif kind == "transformer":
             # TODO 20261230-I-04-01 · 입력 투영층 만들기 [필수]
@@ -173,20 +173,23 @@ def fit(kind, x, y, a, b, mean, std, device, epochs, out):
             # 새 미니배치에서 opt가 관리하는 기울기를 초기화하세요. 기울기 버퍼를 None으로 되돌리는 옵션을 사용하세요.
             # 한 배치의 기울기만 다음 갱신에 쓰이도록 순전파 전에 처리합니다.
             # BEGIN 20261230-I-03-02
-            raise Need("20261230-I-03-02")
+            opt.zero_grad(set_to_none=True)
             # END 20261230-I-03-02
             pred_z = model(x[ids])
             # TODO 20261230-I-03-03 · 같은 단위로 손실 계산하기 [필수]
             # pred_z는 현재 배치의 표준화 예측입니다. 같은 ids의 y를 뽑아 훈련 평균과 표준편차로 변환하세요.
             # 두 벡터의 평균 절대 오차를 역전파 가능한 스칼라 텐서 loss에 담으세요. 파이썬 숫자로 변환하지 마세요.
             # BEGIN 20261230-I-03-03
-            raise Need("20261230-I-03-03")
+            target_z = (y[ids] - mean) / std
+            loss = (pred_z - target_z).abs().mean()
             # END 20261230-I-03-03
             # TODO 20261230-I-03-04 · 기울기 계산과 갱신 순서 잡기 [필수]
             # 스칼라 loss에서 기울기를 구하세요. 모델 전체의 기울기 노름 상한을 1.0으로 제한한 뒤 opt로 한 번 갱신하세요.
             # 세 동작의 순서를 지키고 손실이 유한한지 확인하세요.
             # BEGIN 20261230-I-03-04
-            raise Need("20261230-I-03-04")
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
             # END 20261230-I-03-04
             total += loss.detach()*len(ids)
         model.eval()
