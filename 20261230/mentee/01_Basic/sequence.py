@@ -96,7 +96,7 @@ class Forecast(nn.Module):
             # RNN과 같은 일별 입력 크기와 은닉 차원을 갖는 LSTM을 self.body에 지정하세요.
             # 배치 축을 맨 앞에 두세요. 은닉상태와 셀 상태가 각각 [1, B, 32]인지 확인하세요.
             # BEGIN 20261230-B-03-01
-            raise Need("20261230-B-03-01")
+            self.body = nn.LSTM(input_size=3, hidden_size=width, batch_first=True)
             # END 20261230-B-03-01
         elif kind == "transformer":
             # TODO 20261230-B-04-01 · 입력 투영층 만들기 [필수]
@@ -165,7 +165,8 @@ def fit(kind, x, y, a, b, mean, std, device, epochs, out):
             # pred_z는 현재 배치의 표준화 예측입니다. 같은 ids의 y를 뽑아 훈련 평균과 표준편차로 변환하세요.
             # 두 벡터의 평균 절대 오차를 역전파 가능한 스칼라 텐서 loss에 담으세요. 파이썬 숫자로 변환하지 마세요.
             # BEGIN 20261230-B-03-02
-            raise Need("20261230-B-03-02")
+            target_z = (y[ids] - mean) / std
+            loss = (pred_z - target_z).abs().mean()
             # END 20261230-B-03-02
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
