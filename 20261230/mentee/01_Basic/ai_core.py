@@ -185,7 +185,8 @@ class Core:
             # req.values는 열 이름과 숫자의 사전입니다. ck의 columns 순서대로 값을 읽어 float32 텐서 x를 만드세요.
             # 한 행이어도 배치 축을 유지하세요. 기본 Dry Bean 자료는 [1, 16]이며 요청 키를 뒤집어도 결과가 같아야 합니다.
             # BEGIN 20261230-B-06-01
-            raise Need("20261230-B-06-01")
+            # 1. 표의 특성 순서 복구하기
+            x = torch.tensor([req.values[col] for col in ck["columns"]], dtype=torch.float32).unsqueeze(0)
             # END 20261230-B-06-01
             if self.table_kind == "ml":
                 return logistic(ck, x)
@@ -204,7 +205,9 @@ class Core:
             # 검사된 사진 요청의 image_b64를 위의 prepare_photo로 변환하세요. 생성한 배치로 self.cnn을 호출해 logits에 저장합니다.
             # [1, 3, 224, 224]가 [1, 클래스 수]로 바뀝니다. 아래 classify가 점수와 라벨을 만듭니다.
             # BEGIN 20261230-B-06-02
-            raise Need("20261230-B-06-02")
+            # 2. 사진 분류기에 입력 보내기
+            batch = prepare_photo(req.image_b64)
+            logits = self.cnn(batch)
             # END 20261230-B-06-02
             return classify("image",self.i["mode"],self.i["config"]["classes"],logits)
         if not isinstance(req, Power):
@@ -216,7 +219,9 @@ class Core:
         # x의 맨 앞에 배치 축을 더한 뒤 self.seq에 넘기세요. 단일 예측을 Python 숫자 z로 꺼내세요.
         # 훈련 표준편차와 평균으로 표준화를 역변환해 result에 담습니다. 반올림은 아래 응답 조립 단계에 맡기세요.
         # BEGIN 20261230-B-06-03
-        raise Need("20261230-B-06-03")
+        # 3. 예측을 GWh로 되돌리기
+        z = self.seq(x.unsqueeze(0)).squeeze().item()
+        result = z * ck["std"] + ck["mean"]
         # END 20261230-B-06-03
         if not __import__("math").isfinite(result):
             raise ValueError("모델의 출력이 유한한지 확인하세요.")
