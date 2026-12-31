@@ -25,7 +25,19 @@ def classify(state: State) -> dict:
     # '보고서'와 '전력'이 모두 있으면 'unsupported', 하나만 있으면 각각 'report', 'power'입니다.
     # 둘 다 없으면 '기능'이나 '안내'가 있는지 봅니다. 있으면 'help', 나머지는 'unsupported'입니다.
     # BEGIN 20261231-B-03-01
-    raise NotImplementedError("20261231-B-03-01")
+    has_report = "보고서" in text
+    has_power = "전력" in text
+
+    if has_report and has_power:
+        task = "unsupported"
+    elif has_report:
+        task = "report"
+    elif has_power:
+        task = "power"
+    elif "기능" in text or "안내" in text:
+        task = "help"
+    else:
+        task = "unsupported"
     # END 20261231-B-03-01
 
     # help와 unsupported의 안내 문구는 classify에서 만듭니다.
@@ -62,7 +74,16 @@ def build_graph():
     # 'report'와 'power'는 같은 이름의 노드로, 'help'와 'unsupported'는 END 상수로 연결합니다.
     # '전력 예측'의 trace는 classify → power, '오늘 날씨'의 trace는 classify 하나입니다.
     # BEGIN 20261231-B-03-02
-    raise NotImplementedError("20261231-B-03-02")
+    builder.add_conditional_edges(
+        "classify",
+        choose,
+        {
+            "report": "report",
+            "power": "power",
+            "help": END,
+            "unsupported": END,
+        },
+    )
     # END 20261231-B-03-02
     # 두 업무는 실행 뒤 반드시 종료되므로 고정 간선으로 연결합니다.
     builder.add_edge("report", END)
