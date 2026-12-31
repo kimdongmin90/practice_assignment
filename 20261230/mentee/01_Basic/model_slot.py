@@ -44,7 +44,8 @@ def forecast(provider, req: Power):
     # provider에는 고정 응답을 주는 ChatForecast 또는 실제 AI Core가 전달됩니다. req로 공통 invoke를 호출하세요.
     # 반환 사전을 Pydantic의 Answer로 검증해 객체 answer에 담으세요. 모델명을 직접 적지 마세요.
     # BEGIN 20261230-B-07-01
-    raise Need("20261230-B-07-01")
+    raw = provider.invoke(req)
+    answer = Answer.model_validate(raw)
     # END 20261230-B-07-01
     if answer.date != req.days[-1].date + timedelta(days=1):
         raise ValueError("다음 날짜를 예측하지 않았습니다.")

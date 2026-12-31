@@ -45,7 +45,7 @@ async def lifespan(app):
         # 라우터의 수명 주기 안입니다. Core 인스턴스 하나를 만들어 runtime.core에 보관하세요.
         # 요청마다 생성하지 않습니다. 준비가 끝난 뒤 GET /ai-core/health가 200인지 확인하세요.
         # BEGIN 20261230-B-07-02
-        raise Need("20261230-B-07-02")
+        runtime.core = Core()
         # END 20261230-B-07-02
     except Exception:
         runtime.core = None
@@ -83,7 +83,7 @@ def predict(req: Request):
         # req는 요청 형식 검사를 통과한 객체입니다. ready로 준비된 Core를 얻어 공통 추론 함수를 호출하세요.
         # 결과 사전을 그대로 반환합니다. 표·사진·전력은 200, 잘못된 입력은 422, 모델 미준비는 503입니다.
         # BEGIN 20261230-B-07-03
-        raise Need("20261230-B-07-03")
+        return ready().invoke(req)
         # END 20261230-B-07-03
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
