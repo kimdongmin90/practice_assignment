@@ -28,7 +28,14 @@ def execute(state: State) -> dict:
     # 목록을 다 썼다면 결과는 'permanent'입니다.
     # attempts에 i+1, status에 이번 결과, trace에 ['execute']를 담은 딕셔너리를 반환하세요.
     # BEGIN 20261231-B-04-01
-    raise NotImplementedError("20261231-B-04-01")
+    i = state["attempts"]
+    outcomes = state["outcomes"]
+    status = outcomes[i] if i < len(outcomes) else "permanent"
+    return {
+        "attempts": i + 1,
+        "status": status,
+        "trace": ["execute"],
+    }
     # END 20261231-B-04-01
 
 
@@ -37,7 +44,13 @@ def next_step(state: State) -> str:
     # task가 'power'이고 status가 'temporary'이며 attempts가 MAX_ATTEMPTS 미만이면 'retry'를 반환하세요.
     # 나머지는 모두 'finish'입니다. 보고서 요청은 첫 시도에서 일시 오류가 나도 끝냅니다.
     # BEGIN 20261231-B-04-02
-    raise NotImplementedError("20261231-B-04-02")
+    if (
+        state["task"] == "power"
+        and state["status"] == "temporary"
+        and state["attempts"] < MAX_ATTEMPTS
+    ):
+        return "retry"
+    return "finish"
     # END 20261231-B-04-02
 
 
