@@ -28,7 +28,8 @@ def build_graph():
     # "normalize"에는 normalize를, "respond"에는 answer를 연결합니다.
     # 두 번째 인수에는 괄호 없이 함수 이름만 씁니다.
     # BEGIN 20261231-B-02-01
-    raise NotImplementedError("20261231-B-02-01")
+    builder.add_node("normalize", normalize)
+    builder.add_node("respond", answer)
     # END 20261231-B-02-01
 
     # TODO 20261231-B-02-02 · 시작부터 종료까지 세 개의 Edge 연결
@@ -36,7 +37,9 @@ def build_graph():
     # START → "normalize" → "respond" → END
     # START와 END에는 가져온 상수를, 두 노드에는 등록명을 씁니다.
     # BEGIN 20261231-B-02-02
-    raise NotImplementedError("20261231-B-02-02")
+    builder.add_edge(START, "normalize")
+    builder.add_edge("normalize", "respond")
+    builder.add_edge("respond", END)
     # END 20261231-B-02-02
     # Graph 제작이 끝나면 compile을 호출합니다. 입력값은 이후 invoke로 전달합니다.
     return builder.compile()
