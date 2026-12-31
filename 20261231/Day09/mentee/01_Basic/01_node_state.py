@@ -9,7 +9,8 @@ class State(TypedDict):
     # 필드에는 자료형만 적습니다. 실제 값은 아래 run()에서 넣습니다.
     # 문자열 필드 선언 예시 → title: str
     # BEGIN 20261231-B-01-01
-    raise NotImplementedError("20261231-B-01-01")
+    query: str
+    answer: str 
     # END 20261231-B-01-01
 
 
@@ -18,7 +19,7 @@ def echo(state: State) -> dict:
     # state에서 query를 읽고, 같은 문자열을 answer에 담은 새 딕셔너리를 반환하세요.
     # 원본은 그대로 둡니다. "안녕"을 넣었을 때 반환값은 {"answer": "안녕"}입니다.
     # BEGIN 20261231-B-01-02
-    raise NotImplementedError("20261231-B-01-02")
+    return {"answer": state["query"]}
     # END 20261231-B-01-02
 
 
